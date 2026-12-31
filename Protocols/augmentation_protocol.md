@@ -116,9 +116,3 @@ Every synthetic row was regenerated bit for bit from its parent window, its seed
 - **Bit-exact verification of the released file.** Every synthetic row is regenerated from its parent window and its seed, and compared with the stored row (`code/augmentation/regenerate_augmented.py`). The counts, the parent assignment, the seeds and the recorded parameters are also checked.
 
 All criteria were met.
-
-## References
-
-- G. Shen, J. Zhang, A. Marshall, J. R. Cavallaro, "Towards scalable and channel-robust radio frequency fingerprint identification for LoRa," IEEE Trans. Inf. Forensics Security, 2022. [volume and pages to be verified]
-- G. Shen, J. Zhang, A. Marshall, M. Valkama, J. R. Cavallaro, "Toward length-versatile and noise-robust radio frequency fingerprint identification," IEEE Trans. Inf. Forensics Security, 2023. [volume and pages to be verified]
-- C. Xiao, Y. R. Zheng, N. C. Beaulieu, "Novel sum-of-sinusoids simulation models for Rayleigh and Rician fading channels," IEEE Trans. Wireless Commun., 5(12), 3667–3679, 2006.
