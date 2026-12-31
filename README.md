@@ -79,7 +79,7 @@ If this dataset or code contributes to your work, please cite:
 
 ```bibtex
 @dataset{toe2026loraprint,
-  author    = {Toe, Elisée and Steger, Thomas and Ferrier, Laurent and Jaafar, Fehmi},
+  author    = {Toe, Elisée and Steiger, Thomas and Ferrier, Laurent and Jaafar, Fehmi},
   title     = {{LoRaPrint}: A multi-device {LoRa} {IQ} dataset with benchmark splits for open-set {RF} fingerprinting under acquisition shift},
   year      = {2026},
   publisher = {Zenodo},
