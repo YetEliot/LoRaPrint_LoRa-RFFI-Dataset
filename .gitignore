@@ -1,0 +1,9 @@
+# Data files are distributed on Zenodo, not in this repository
+*.h5
+*.npz
+Train/
+Calibration/
+Test/
+Frames/
+__pycache__/
+*.py[cod]

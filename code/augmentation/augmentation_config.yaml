@@ -1,0 +1,48 @@
+# Settings of the augmented training file Train/train_augmented.h5
+# (Protocols/augmentation_protocol.md). Used by channel_models.transform and regenerate_augmented.py.
+version: aug-1.1
+seed_tag: "aug-1.1|20261123"
+
+parents:
+  file: Train/train_original.h5          # 400 measured preambles per KNOWN device
+  windows: Frames/los_near_ref.h5          # transformations are applied to the full receiver window
+  per_device: 400
+  n_devices: 20
+
+allocation:
+  synthetic_per_device: 600
+  codes_cycle: [AWGN, TDL, COMPOSITE]     # transformation = codes_cycle[k mod 3]
+  parent_index: "k mod 400"               # over the parent order = order of the device's ORIG rows
+
+signal:
+  sample_rate_hz: 1000000
+  window_samples: 80000
+  preamble_samples: 8192
+  frame_samples: 41216                    # SF7, CR 4/5, explicit header, CRC, 10-byte payload
+  storage_dtype: float32                  # I then Q
+  compute_dtype: float64
+
+estimator:
+  noise_guard_samples: 1024
+  noise_block_samples: 512
+  noise_statistic: median
+  snr_bandwidth: full_band_1MHz
+
+awgn:
+  added_snr_db: {distribution: uniform, low: 0.0, high: 40.0}
+
+tdl:
+  tap_spacing_s: 1.0e-6
+  tau_d_ns: {distribution: uniform, low: 5.0, high: 300.0}
+  k_factor_linear: {distribution: uniform, low: 0.0, high: 10.0}
+  f_d_hz: {distribution: uniform, low: 0.0, high: 10.0}
+  last_tap_power_threshold: 1.0e-6       # P = min{p : exp(-(p+1) Ts / tau_d) < threshold}
+  los_doppler_shift_hz: 0.0
+  los_initial_phase: {distribution: uniform, low: 0.0, high: 6.283185307179586}
+  fading_generator: xiao_zheng_beaulieu_2006_improved_sum_of_sinusoids
+  sinusoids_per_process: 48
+  draw_order_per_tap: [theta_n, phi_n]
+  renormalise_output: false
+
+composite:
+  stages: [TDL, AWGN]                     # AWGN power from the estimated signal power of the TDL output
