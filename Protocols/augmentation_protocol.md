@@ -1,6 +1,6 @@
 # Augmentation protocol
 
-This document describes how `Train/train_augmented.h5` was produced and validated, and what it can and cannot be used for. The procedure, its settings, its seeds and its acceptance criteria were fixed before any synthetic signal was generated. The parameter distributions come from the literature on channel-robust LoRa fingerprinting (Shen et al., 2022, 2023). They were not tuned on any calibration or test data.
+This document describes how `Train/train_augmented.h5` was produced and validated, and what it can and cannot be used for. The procedure, its settings, its seeds and its acceptance criteria were fixed before any synthetic signal was generated. The parameter distributions come from the literature on channel-robust LoRa fingerprinting. They were not tuned on any calibration or test data.
 
 ## 1. Scope and principles
 
@@ -72,7 +72,7 @@ A time-varying tapped delay line with taps spaced 1 µs (one sample) apart.
 **Taps.**
 - The first tap is Rician: a line-of-sight component with zero Doppler shift and phase drawn uniformly in [0, 2π), plus a diffuse component of weight 1/(K+1).
 - The other taps are Rayleigh.
-- Each diffuse process has unit power and a Clarke–Jakes spectrum with maximum Doppler f_D. It is generated with the improved sum-of-sinusoids model of Xiao, Zheng and Beaulieu (2006), with 48 sinusoids whose phases and angles are independent and uniform.
+- Each diffuse process has unit power and a Clarke–Jakes spectrum with maximum Doppler f_D. It is generated with an improved sum-of-sinusoids model, with 48 sinusoids whose phases and angles are independent and uniform.
 
 **Output.** The output is not renormalised. The realised channel power gain over the preamble is recorded, together with τ_d, the number of taps, the effective RMS delay spread, K, f_D and the line-of-sight phase.
 
