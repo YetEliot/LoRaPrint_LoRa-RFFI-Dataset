@@ -87,5 +87,3 @@ If this dataset or code contributes to your work, please cite:
   doi       = {10.5281/zenodo.25842258}
 }
 ```
-
-The layout of the benchmark files follows the LoRa RFFI datasets of Shen et al. ([gxhen/LoRa_RFFI](https://github.com/gxhen/LoRa_RFFI)).
